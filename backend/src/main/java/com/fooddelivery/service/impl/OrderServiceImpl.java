@@ -219,6 +219,14 @@ public class OrderServiceImpl implements OrderService {
         );
         stats.put("preparing", preparing);
         
+        // 待取餐数量
+        Long ready = orderMapper.selectCount(
+                new LambdaQueryWrapper<Order>()
+                        .eq(Order::getShopId, shop.getId())
+                        .eq(Order::getStatus, Constants.ORDER_STATUS_READY)
+        );
+        stats.put("ready", ready);
+        
         // 已完成数量
         Long completed = orderMapper.selectCount(
                 new LambdaQueryWrapper<Order>()

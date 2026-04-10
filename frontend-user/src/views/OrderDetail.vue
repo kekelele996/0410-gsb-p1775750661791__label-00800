@@ -125,7 +125,8 @@ function formatTime(time) { return dayjs(time).format('YYYY-MM-DD HH:mm:ss') }
 const steps = [
   { title: '已下单' },
   { title: '商家接单' },
-  { title: '备餐完成' },
+  { title: '备餐中' },
+  { title: '待取餐' },
   { title: '配送中' },
   { title: '已送达' }
 ]
@@ -136,9 +137,10 @@ const currentStep = computed(() => {
   if (s === 6) return -1
   if (s === 0) return 0
   if (s === 1) return 1
-  if (s === 2 || s === 3) return 2
-  if (s === 4) return 3
-  if (s === 5) return 4
+  if (s === 2) return 2
+  if (s === 3) return 3
+  if (s === 4) return 4
+  if (s === 5) return 5
   return 0
 })
 
