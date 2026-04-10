@@ -94,6 +94,7 @@ const tabs = [
   { key: '0', name: '待支付' },
   { key: '1', name: '待接单' },
   { key: '2', name: '备餐中' },
+  { key: '3', name: '待取餐' },
   { key: '4', name: '配送中' },
   { key: '5', name: '已完成' },
   { key: '6', name: '已取消' }
