@@ -18,6 +18,13 @@
         </div>
       </div>
       <div class="stat-card">
+        <span class="stat-icon">📦</span>
+        <div class="stat-info">
+          <span class="stat-value">{{ stats.ready || 0 }}</span>
+          <span class="stat-label">待取餐</span>
+        </div>
+      </div>
+      <div class="stat-card">
         <span class="stat-icon">✅</span>
         <div class="stat-info">
           <span class="stat-value">{{ stats.completed || 0 }}</span>
@@ -117,7 +124,7 @@ const total = ref(0)
 const detailVisible = ref(false)
 const currentOrder = ref(null)
 const orderItems = ref([])
-const stats = reactive({ pending: 0, preparing: 0, completed: 0 })
+const stats = reactive({ pending: 0, preparing: 0, ready: 0, completed: 0 })
 
 const tabs = [
   { key: '', name: '全部' },
@@ -176,7 +183,7 @@ onMounted(() => { fetchOrders() })
 <style scoped>
 .page-title { font-size: 20px; font-weight: 700; margin-bottom: 24px; color: var(--text-color); }
 
-.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
 .stat-card { display: flex; align-items: center; gap: 16px; background: #fff; padding: 20px; border-radius: var(--radius-lg); box-shadow: var(--card-shadow); }
 .stat-icon { font-size: 36px; }
 .stat-value { font-size: 28px; font-weight: 700; color: var(--text-color); display: block; }
